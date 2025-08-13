@@ -1,3 +1,4 @@
+[![Shipping files](https://github.com/neuefische/ds-prompt-engineering/actions/workflows/workflow-02.yml/badge.svg?branch=main&event=workflow_dispatch)](https://github.com/neuefische/ds-prompt-engineering/actions/workflows/workflow-02.yml)
 ## Prompt Engineering with LangChain
 
 This repo contains two notebooks:
