@@ -46,7 +46,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: ${{ matrix['python-version'] }}
           check-latest: true
           cache: pip  # Enable built-in pip caching
 
@@ -99,7 +99,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: ${{ matrix['python-version'] }}
           check-latest: true
           cache: pip  # Enable built-in pip caching
 
@@ -142,17 +142,35 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Use macOS 15 (latest) and macOS 13 (Intel coverage)
+        # Use macOS 15 (Apple Silicon latest) and macOS 13 (Intel coverage)
         os: [ macos-15, macos-13 ]
         python-version: ["3.11.3","3.12"]
     steps:
       - name: Checkout code
         uses: actions/checkout@v4  # Updated from v2 to v4
 
+      - name: Print runner info
+        run: |
+          echo "$LOG_SETUP Runner: ${{ runner.os }} ${{ runner.arch }}"
+          sw_vers
+          uname -m
+          python -V
+
+      # Assert architecture per OS to avoid surprises if GitHub changes mappings later
+      - name: Ensure Apple Silicon (arm64)
+        if: matrix.os == 'macos-15'
+        run: |
+          [[ "$(uname -m)" == "arm64" ]] || { echo "Expected arm64 on macos-15"; exit 1; }
+
+      - name: Ensure Intel (x86_64)
+        if: matrix.os == 'macos-13'
+        run: |
+          [[ "$(uname -m)" == "x86_64" ]] || { echo "Expected x86_64 on macos-13"; exit 1; }
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: ${{ matrix['python-version'] }}
           check-latest: true
           cache: pip  # Enable built-in pip caching
 
@@ -166,7 +184,6 @@ jobs:
       - name: Install dependencies
         run: |
           echo "$LOG_SETUP Python + venv setup (Linux/macOS style)"
-          python --version
           python -m venv .venv
           source .venv/bin/activate
           python -m pip install --upgrade pip
@@ -200,10 +217,22 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4  # Updated from v2 to v4
 
+      - name: Print runner info
+        run: |
+          echo "$LOG_SETUP Runner: ${{ runner.os }} ${{ runner.arch }}"
+          sw_vers
+          uname -m
+          python -V
+
+      # Assert architecture: Apple Silicon only
+      - name: Ensure Apple Silicon (arm64)
+        run: |
+          [[ "$(uname -m)" == "arm64" ]] || { echo "Expected arm64 on macos-14"; exit 1; }
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: ${{ matrix['python-version'] }}
           check-latest: true
           cache: pip  # Enable built-in pip caching
 
@@ -217,7 +246,6 @@ jobs:
       - name: Install dependencies
         run: |
           echo "$LOG_SETUP Python + venv setup (Linux/macOS style)"
-          python --version
           python -m venv .venv
           source .venv/bin/activate
           python -m pip install --upgrade pip
