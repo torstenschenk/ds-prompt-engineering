@@ -173,6 +173,6 @@ Convert content between formats (e.g., technical docs to beginner guides, meetin
 6. Scale with batch processing
 
 **Additional resources:**
-- [LangChain Documentation](https://python.langchain.com/)
+- [LangChain Documentation](https://docs.langchain.com/oss/python/langchain/overview)
 - [Prompt Engineering Guide](https://www.promptingguide.ai/)
-- [LangChain Templates Repository](https://github.com/langchain-ai/langchain/tree/master/templates)
+- [LangChain GitHub Repository](https://github.com/langchain-ai/langchain)
