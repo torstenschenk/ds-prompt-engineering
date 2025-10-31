@@ -114,7 +114,11 @@ pip install -r requirements.txt
 
 ## Real-World Applications
 
-The prompt engineering techniques taught in this workshop are actively used in production by major companies worldwide:
+Prompt engineering makes AI applications more efficient and effective. Application developers typically encapsulate open-ended user input inside a prompt before passing it to the AI model.
+
+For example, consider AI chatbots. A user may enter an incomplete problem statement like, "Where to purchase a shirt." Internally, the application's code uses an engineered prompt that says, "You are a sales assistant for a clothing company. A user, based in Alabama, United States, is asking you where to purchase a shirt. Respond with the three nearest store locations that currently stock a shirt." The chatbot then generates more relevant and accurate information. [AWS Prompt Engineering](https://aws.amazon.com/what-is/prompt-engineering/)
+
+The prompt engineering techniques are actively used in production by major companies worldwide:
 
 **Source: [LangGraph in Production](https://blog.langchain.com/is-langgraph-used-in-production/)**
 
